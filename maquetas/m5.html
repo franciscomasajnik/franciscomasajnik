@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta 5 · Configurador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: producto listo para la venta, directo. IDEA: el configurador de una marca de muebles.
+   PICTURE: el escritorio en el centro, se gira con el dedo; toda la página toma el color elegido.
+   COLOUR: fondo teñido con la terminación, tinta negra, botón de WhatsApp siempre a mano.
+   TYPE: Geist 800. LAYOUT: escenario a pantalla completa, controles abajo, tarjetas que pasan sobre el modelo. */
+:root{--acc:#c49a6c;--bg:color-mix(in srgb,var(--acc) 22%,#f6f5f2);--ink:#121212;--mute:#4d4b48}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;transition:background .7s}
+a{color:inherit}
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:22px;padding:16px max(3vw,16px)}
+.nav b{font-weight:800;font-size:18px;margin-right:auto}
+.nav a{text-decoration:none;font-size:14px;font-weight:500}
+.cfg{position:relative;height:100vh;min-height:620px}
+.cfg canvas{position:absolute;inset:0;width:100%;height:100%}
+.cfg .name{position:absolute;left:max(3vw,16px);top:90px}
+h1{font-size:clamp(44px,7vw,96px);line-height:.9;letter-spacing:-.05em;margin:0;font-weight:800}
+.sub{color:var(--mute);margin:10px 0 0}
+.panel{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(820px,calc(100% - 24px));background:#ffffffd9;backdrop-filter:blur(14px);border-radius:22px;padding:14px;display:grid;gap:12px;box-shadow:0 10px 40px #0000001a}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#0000000a;font:500 14px Geist,sans-serif;cursor:pointer;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sws{display:flex;gap:10px;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px}
+.sw{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px 6px 6px;border-radius:999px;border:1.5px solid transparent;background:#fff;cursor:pointer;font:500 14px Geist,sans-serif;color:var(--ink)}
+.sw i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+.hint{position:absolute;right:max(3vw,16px);top:100px;font-size:13px;color:var(--mute)}
+.tour{position:relative}
+.tour .stage{position:sticky;top:0;height:100vh}
+.tour .stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.tour .cards{position:relative;margin-top:-100vh;padding:0 max(3vw,16px)}
+.tour article{height:100vh;display:flex;align-items:center}
+.tour .card{width:min(380px,100%);background:#fff;border-radius:24px;padding:28px;box-shadow:0 10px 40px #00000014}
+.tour .card .n{font-size:13px;color:var(--mute)}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1;letter-spacing:-.04em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h3{font-size:28px;letter-spacing:-.03em;margin:6px 0 8px;line-height:1.1}
+.band{padding:clamp(60px,9vw,120px) max(3vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+.mason{columns:3 260px;column-gap:14px}
+.mason img{width:100%;display:block;border-radius:18px;margin-bottom:14px;break-inside:avoid}
+.film{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#ffffff80}
+.film canvas{position:absolute;inset:0;width:100%;height:100%}
+.note{font-size:13px;color:var(--mute)}
+.seg{display:inline-flex;background:#fff;border-radius:14px;padding:4px;gap:4px;margin:6px 0 24px}
+.seg button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:none;font:500 15px Geist,sans-serif;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.dw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dw figure{margin:0;background:#fff;border-radius:20px;padding:22px;--p:0}
+.dw figure.w{grid-column:span 2}
+.dw svg{width:100%;height:auto;display:block;font-family:Geist,sans-serif}
+.dw figcaption{font-size:13px;color:var(--mute)}
+.ln{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1))}
+.hid{opacity:var(--p,1)}
+.ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ct a{display:flex;flex-direction:column;justify-content:space-between;min-height:220px;padding:28px;border-radius:24px;text-decoration:none;background:#fff}
+.ct a.wa{background:#1f8a4c;color:#fff}
+.ct a b{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em}
+.ct svg{width:34px;height:34px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#1f8a4c;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px #0003}
+.fab svg{width:28px;height:28px}
+footer{padding:26px max(3vw,16px) 100px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.nav a{display:none}.hint{display:none}.panel{bottom:92px}.cfg .name{top:76px}.ct,.dw{grid-template-columns:minmax(0,1fr)}.dw figure.w{grid-column:auto}.tour article{align-items:flex-end;padding-bottom:8vh}}
+</style>
+</head>
+<body>
+<nav class="nav"><b>Francisco Masajnik</b><a href="#tour">Producto</a><a href="#fotos">Fotos</a><a href="#dibujos">Dibujos</a><a href="#contacto">Contacto</a></nav>
+
+<section class="cfg">
+  <canvas id="c1" aria-label="Escritorio 3D; arrastrá para girarlo"></canvas>
+  <div class="name"><h1>E–01</h1><p class="sub">Escritorio · <span id="cn">Roble natural</span></p></div>
+  <span class="hint">Arrastrá para girar</span>
+  <div class="panel">
+    <div class="tabs" id="tabs" role="group" aria-label="Vistas"></div>
+    <div class="sws" id="sws" role="group" aria-label="Colores"></div>
+  </div>
+</section>
+
+<section class="tour" id="tour">
+  <div class="stage"><canvas id="c2" aria-label="Recorrido del escritorio"></canvas></div>
+  <div class="cards">
+    <article><div class="card"><span class="n">Tapa</span><h3>Una pieza, 28 mm</h3><p class="note">Esquinas de radio amplio y canto suave al tacto.</p></div></article>
+    <article style="justify-content:flex-end"><div class="card"><span class="n">Estructura</span><h3>Aros de caño Ø28</h3><p class="note">Liviana a la vista, firme en uso.</p></div></article>
+    <article><div class="card"><span class="n">Guardado</span><h3>Cajón y estante</h3><p class="note">Todo a mano sin ocupar la superficie de trabajo.</p></div></article>
+  </div>
+</section>
+
+<section class="band" id="fotos">
+  <div class="wrap">
+    <h2>Fotos</h2>
+    <div class="mason" id="mason"></div>
+    <p class="note">Renders provisorios, a reemplazar por fotos del prototipo.</p>
+    <h2 style="margin-top:60px">Video</h2>
+    <div class="film"><canvas id="c3" aria-label="Video del escritorio"></canvas></div>
+  </div>
+</section>
+
+<section class="band" id="dibujos" style="padding-top:0">
+  <div class="wrap">
+    <h2>Dibujos</h2>
+    <div class="seg" role="group" aria-label="Tipo de dibujo"><button aria-pressed="true" data-k="bocetos">Bocetos</button><button aria-pressed="false" data-k="planos">Planos</button></div>
+    <div class="dw" id="dw"></div>
+  </div>
+</section>
+
+<section class="band" id="contacto" style="padding-top:0">
+  <div class="wrap">
+    <h2>Contacto</h2>
+    <div class="ct">
+      <a class="wa" href="https://wa.me/5490000000000" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
+        <div><b>WhatsApp</b><div>+54 9 [número]</div></div></a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+        <div><b>Instagram</b><div>@[usuario]</div></div></a>
+    </div>
+  </div>
+</section>
+<footer><span>© 2026 Francisco Masajnik · Tesis de Diseño Industrial</span><a href="index.html">← Todas las maquetas</a></footer>
+<a class="fab" href="https://wa.me/5490000000000" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></a>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="desk.js"></script>
+<script src="sketch.js"></script>
+<script>
+{
+  const C = Desk.COLORS;
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const d1 = Desk.create(document.getElementById('c1'), { view: 'hero', drag: true, shadow: 0.22 });
+  const d2 = Desk.create(document.getElementById('c2'), { view: 'hero', shadow: 0.22 });
+  const d3 = Desk.create(document.getElementById('c3'), { shadow: 0.22 });
+  d3.play();
+
+  // Vistas
+  const V = [['hero', 'Perspectiva'], ['front', 'Frente'], ['side', 'Lateral'], ['top', 'Planta'], ['corner', 'Detalle'], ['back', 'Atrás']];
+  tabs.innerHTML = V.map(([k, t], i) => `<button aria-pressed="${i === 0}" data-k="${k}">${t}</button>`).join('');
+  tabs.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    d1.view(b.dataset.k);
+    [...tabs.children].forEach((x) => x.setAttribute('aria-pressed', x === b));
+  });
+
+  // Colores: toda la página se tiñe
+  sws.innerHTML = C.map((c, i) => `<button class="sw" aria-pressed="${i === 0}" data-i="${i}"><i style="background:linear-gradient(135deg,${c.top} 55%,${c.frame} 55%)"></i>${c.name}</button>`).join('');
+  sws.addEventListener('click', (e) => {
+    const b = e.target.closest('.sw'); if (!b) return;
+    const i = +b.dataset.i;
+    [d1, d2, d3].forEach((d) => d.setColor(i));
+    cn.textContent = C[i].name;
+    document.documentElement.style.setProperty('--acc', C[i].top);
+    [...sws.children].forEach((x, j) => x.setAttribute('aria-pressed', j === i));
+  });
+
+  // Recorrido: el escritorio se corre de lado a lado y gira
+  const tour = document.getElementById('tour');
+  function onScroll() {
+    const r = tour.getBoundingClientRect();
+    const p = clamp(-r.top / (r.height - innerHeight));
+    const side = Math.sin(p * Math.PI * 2.5);
+    d2.view({ yaw: 0.6 + p * Math.PI * 1.6, pitch: 0.25 + p * 0.3, dist: 3.2 - Math.sin(p * Math.PI) * 0.8, target: [side * -0.45, 0.45, 0] });
+    document.querySelectorAll('.dw figure').forEach((f) => {
+      const q = f.getBoundingClientRect();
+      f.style.setProperty('--p', clamp((innerHeight - q.top) / (innerHeight * 0.7)).toFixed(3));
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // Fotos
+  mason.innerHTML = [['hero', 800, 560], ['corner', 800, 1000], ['leg', 800, 800], ['drawer', 800, 600], ['shelf', 800, 1000], ['low', 800, 560]]
+    .map(([v, w, h], i) => `<img alt="Render ${v}" src="${Desk.still(v, i % 3 === 1 ? 2 : 0, w, h, '#ffffff')}">`).join('');
+
+  // Dibujos con pestañas
+  const o = { ink: '#151515', accent: '#1f8a4c' };
+  const sets = {
+    bocetos: [['iso', 'Boceto en perspectiva', 'w', { sketchy: true }], ['front', 'Boceto frente', '', { sketchy: true, dims: false }], ['side', 'Boceto lateral', '', { sketchy: true, dims: false }]],
+    planos: [['front', 'Frente'], ['side', 'Lateral'], ['top', 'Planta', 'w']],
+  };
+  const seg = document.querySelector('.seg');
+  function showSet(k) {
+    dw.innerHTML = sets[k].map(([v, t, w, x]) => `<figure class="${w || ''}">${Sketch.make(v, { ...o, ...(x || {}) })}<figcaption>${t}</figcaption></figure>`).join('');
+    [...seg.children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === k));
+    onScroll();
+  }
+  seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) showSet(b.dataset.k); });
+  showSet('bocetos');
+}
+</script>
+</body>
+</html>

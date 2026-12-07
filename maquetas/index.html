@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escritorio · 5 maquetas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hoja de presentación de opciones. IDEA: muestrario de cinco direcciones.
+   PICTURE: cada tarjeta lleva su paleta y tipografía. COLOUR: neutro. TYPE: Manrope. LAYOUT: lista de tarjetas grandes. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f2f1ee;color:#151515;font:16px/1.55 Manrope,system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:clamp(28px,6vw,72px) max(4vw,16px)}
+h1{font-size:clamp(36px,6vw,64px);line-height:1;letter-spacing:-.04em;margin:0 0 12px}
+p.l{color:#55524d;max-width:62ch;margin:0 0 36px}
+.list{display:grid;gap:14px}
+a.c{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px;border-radius:22px;text-decoration:none;color:inherit;background:#fff;transition:transform .2s}
+a.c:hover{transform:translateY(-2px)}
+.sw{height:84px;border-radius:14px;display:flex;align-items:end;padding:10px;font-weight:800;font-size:28px;letter-spacing:-.03em}
+h2{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+a.c p{margin:0;color:#55524d;font-size:15px}
+.go{font-weight:600;white-space:nowrap}
+.foot{margin-top:36px;font-size:14px;color:#55524d}
+@media(max-width:640px){a.c{grid-template-columns:minmax(0,1fr)}.go{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Escritorio E–01 · 5 maquetas</h1>
+  <p class="l">Cinco direcciones para la web de la tesis de Francisco. Todas usan el mismo modelo 3D provisorio (se reemplaza por el modelo real), tienen carrusel de colores, giro con scroll, sección de dibujos que se trazan solos, video de tomas y contacto por WhatsApp e Instagram.</p>
+  <div class="list">
+    <a class="c" href="m1.html"><div class="sw" style="background:#f4f3f0;box-shadow:inset 0 0 0 1px #ddd">1</div><div><h2>Estudio</h2><p>Blanco de galería, minimalista. El escritorio da una vuelta completa mientras bajás, con notas que aparecen.</p></div><span class="go">Abrir →</span></a>
+    <a class="c" href="m2.html"><div class="sw" style="background:#0b0b0c;color:#f1efea">2</div><div><h2>Noche</h2><p>Oscuro y cinematográfico. El video es la portada; el escritorio pasa de vista en planta a perspectiva con el scroll.</p></div><span class="go">Abrir →</span></a>
+    <a class="c" href="m3.html"><div class="sw" style="background:#eceee9;color:#ff4f00;box-shadow:inset 0 0 0 1px #1b1e22">3</div><div><h2>Plano</h2><p>Técnico, en láminas sobre papel milimetrado. El modelo empieza en líneas y se vuelve sólido; ideal para mostrar el proceso.</p></div><span class="go">Abrir →</span></a>
+    <a class="c" href="m4.html"><div class="sw" style="background:#fff;font-family:Georgia,serif;font-weight:400;box-shadow:inset 0 0 0 1px #111">4</div><div><h2>Editorial</h2><p>Como una nota de revista. La foto de portada cambia de color, y el modelo gira detrás del texto.</p></div><span class="go">Abrir →</span></a>
+    <a class="c" href="m5.html"><div class="sw" style="background:#e3d3bf">5</div><div><h2>Configurador</h2><p>Estilo tienda de muebles: toda la página se tiñe con el color elegido, botones de vistas y WhatsApp flotante.</p></div><span class="go">Abrir →</span></a>
+  </div>
+  <p class="foot">Fotos, video, medidas y textos son provisorios. Número de WhatsApp y usuario de Instagram: a completar.</p>
+</main>
+</body>
+</html>

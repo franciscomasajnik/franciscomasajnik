@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEKA · Estación de trabajo para impresión 3D</title>
+<meta name="description" content="DEKA: estación de trabajo para el postprocesado de impresiones 3D. Tesis de Diseño Industrial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="content.js"></script>
+<script>
+  // Aplica tipografía y colores de content.js antes de pintar
+  (function () {
+    var t = DEKA.tema, r = document.documentElement.style;
+    r.setProperty('--bg', t.fondo); r.setProperty('--ink', t.tinta); r.setProperty('--acc', t.acento);
+    r.setProperty('--sky', t.celeste); r.setProperty('--dark', t.oscuro);
+    r.setProperty('--font', '"' + t.fuente + '", system-ui, sans-serif');
+    r.setProperty('--font-d', '"' + (t.fuenteTitulos || t.fuente) + '", system-ui, sans-serif');
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = t.fuenteUrl; document.head.appendChild(l);
+  })();
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#proyecto">Saltar al contenido</a>
+<nav class="nav" aria-label="Principal">
+  <a class="brand" href="#inicio" data-t="marca">DEKA</a>
+  <div class="links">
+    <a href="#proyecto">Proyecto</a><a href="#colores">Colores</a><a href="#dibujos">Dibujos</a><a href="#pedido">Pedido</a><a href="#contacto">Contacto</a>
+  </div>
+  <a class="btn sm" href="#pedido">Armá tu pedido</a>
+</nav>
+
+<!-- 1. Portada: el escritorio gira y recorre sus partes con el scroll -->
+<section class="pin" id="inicio">
+  <div class="stage">
+    <canvas id="cHero" aria-label="Modelo 3D de DEKA"></canvas>
+    <div class="loading" id="ldHero">Cargando modelo 3D…</div>
+    <div class="hero-t" id="heroT">
+      <h1 data-t="marca">DEKA</h1>
+      <p class="slogan" data-t="slogan"></p>
+      <p class="lede" data-t="bajada"></p>
+    </div>
+    <div id="caps"></div>
+    <div class="bar"><i id="barI"></i></div>
+    <span class="scroll-hint" id="hint">Bajá para recorrerlo</span>
+  </div>
+</section>
+
+<!-- 2. El proyecto -->
+<section class="band" id="proyecto">
+  <div class="wrap">
+    <div class="intro">
+      <h2 data-t="proyecto.titulo"></h2>
+      <p class="big" data-t="proyecto.concepto"></p>
+      <p class="frase" data-t="proyecto.frase"></p>
+    </div>
+    <figure class="hero-photo"><img src="img/deka-azul-hero.webp" alt="DEKA con rack, estructura azul" loading="lazy"></figure>
+    <div class="blocks" id="blocks"></div>
+    <div class="facts">
+      <div class="card"><h3>Medidas generales</h3><table id="medidas"></table></div>
+      <div class="card team"><h3 data-t="proyecto.equipo.titulo"></h3><p data-t="proyecto.equipo.texto"></p><ul id="equipo"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Interactivo: girá el escritorio y elegí el color -->
+<section class="band dark" id="colores">
+  <div class="wrap">
+    <div class="row-head">
+      <h2>Elegí el color</h2>
+      <div class="arrows"><button class="round" id="cPrev" aria-label="Color anterior">←</button><button class="round" id="cNext" aria-label="Color siguiente">→</button></div>
+    </div>
+    <div class="live">
+      <canvas id="cLive" aria-label="DEKA en el color elegido; arrastrá para girarlo"></canvas>
+      <div class="loading" id="ldLive">Cargando modelo 3D…</div>
+      <div class="nm" id="liveName"></div>
+      <div class="hint">Arrastrá para girar</div>
+      <div class="viewbtns" id="liveViews"></div>
+    </div>
+    <div class="cards" id="cards" role="group" aria-label="Colores"></div>
+  </div>
+</section>
+
+<!-- 4. Video -->
+<section class="band" id="galeria">
+  <div class="wrap">
+    <h2>Video</h2>
+    <div class="film promo" id="promo"><canvas id="cPromo" aria-label="Video comercial de DEKA"></canvas>
+      <div class="lb" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+      <div class="flare" id="pFlare" aria-hidden="true"></div><div class="dip" id="pDip" aria-hidden="true"></div>
+      <div class="loading" id="ldPromo">Cargando…</div>
+      <div class="pbar" aria-hidden="true"><i id="pBar"></i></div>
+      <button class="btn sm film-btn" id="promoBtn">Pausar</button></div>
+  </div>
+</section>
+
+<!-- 5. Dibujos y planos -->
+<section class="band dark" id="dibujos">
+  <div class="wrap">
+    <h2>Planos</h2>
+    <p class="lede">Vistas generadas del modelo 3D. Se dibujan a medida que bajás.</p>
+    <div class="seg" role="group" aria-label="Pieza"><button aria-pressed="true" data-k="desk">Escritorio</button><button aria-pressed="false" data-k="rack">Rack</button></div>
+    <div class="bp" id="bp"></div>
+  </div>
+</section>
+
+<!-- 6. Armá tu pedido -->
+<section class="band sky" id="pedido">
+  <div class="wrap order">
+    <div class="order-vis">
+      <canvas id="cOrder" aria-label="Vista previa del pedido"></canvas>
+      <div class="loading" id="ldOrder">Cargando modelo 3D…</div>
+      <div class="hint">Arrastrá para girar</div>
+    </div>
+    <form class="order-form" id="orderForm">
+      <h2 data-t="pedido.titulo"></h2>
+      <p class="lede" data-t="pedido.texto"></p>
+      <fieldset><legend>Escritorio</legend><div class="opts" id="oDesk"></div></fieldset>
+      <fieldset><legend>Rack</legend><div class="opts" id="oRack"></div></fieldset>
+      <fieldset id="fsSide"><legend>Ubicación del rack</legend><div class="opts two" id="oSide"></div></fieldset>
+      <fieldset><legend>Color de estructura</legend><div class="swatches" id="oColor"></div><p class="muted" id="oColorName"></p></fieldset>
+      <fieldset><legend>Cantidad</legend>
+        <div class="qty"><button type="button" class="round" id="qMinus" aria-label="Menos">−</button><output id="qVal">1</output><button type="button" class="round" id="qPlus" aria-label="Más">+</button></div>
+      </fieldset>
+      <label class="field">Comentarios (opcional)<textarea id="oNote" rows="3" placeholder="Ej.: medidas especiales, envío, accesorios"></textarea></label>
+      <div class="summary" id="summary"></div>
+      <div class="order-btns">
+        <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+        <button type="button" class="btn ghost" id="copyOrder">Copiar pedido</button>
+      </div>
+      <p class="muted" id="copyMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- 7. Contacto -->
+<section class="band" id="contacto">
+  <div class="wrap contact">
+    <div><h2>¿Hablamos?</h2><p>Consultas sobre DEKA, producción o colaboraciones.</p></div>
+    <div class="cbtns" id="cbtns"></div>
+  </div>
+</section>
+<footer class="foot"><span id="credits"></span><span id="author"></span></footer>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></a>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="js/deka3d.js"></script>
+<script src="js/promo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

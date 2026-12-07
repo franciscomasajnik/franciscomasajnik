@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta 3 · Plano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: técnico y honesto, el proceso a la vista. IDEA: una carpeta de láminas sobre papel milimetrado.
+   PICTURE: a la izquierda el escritorio arranca en líneas y se vuelve sólido mientras bajás.
+   COLOUR: papel gris verdoso, tinta grafito, naranja de marcador. TYPE: Plex Sans + Plex Mono para cotas.
+   LAYOUT: pantalla partida; el modelo queda fijo y las láminas pasan a la derecha. */
+:root{--bg:#eceee9;--ink:#1b1e22;--mute:#555a5f;--line:#c9cdc6;--acc:#ff4f00}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;
+ background:var(--bg) linear-gradient(#0000000d 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#0000000d 1px,transparent 1px) 0 0/24px 24px}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.left{position:sticky;top:0;height:100vh;border-right:1px solid var(--ink)}
+.left canvas{position:absolute;inset:0;width:100%;height:100%}
+.tb{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);background:var(--bg)}
+.tb div{padding:10px 14px;border-right:1px solid var(--ink)}
+.tb div:last-child{border-right:0}
+.tb small{display:block;color:var(--mute);font-size:11px}
+.top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;gap:10px}
+.top b{font-size:18px}
+.mode{display:flex;border:1px solid var(--ink)}
+.mode button{min-height:44px;padding:0 14px;border:0;background:none;font:500 13px "IBM Plex Mono",monospace;cursor:pointer;color:var(--ink)}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sheet{min-height:100vh;padding:clamp(28px,5vw,72px);border-bottom:1px solid var(--ink);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.sheet .mono{color:var(--acc)}
+h1{font-size:clamp(48px,7vw,104px);line-height:.92;letter-spacing:-.04em;margin:0}
+h2{font-size:clamp(32px,4vw,52px);line-height:1;letter-spacing:-.03em;margin:0;text-wrap:balance}
+p{margin:0;max-width:56ch;color:var(--mute)}
+.paper{background:#fbfbf8;border:1px solid var(--ink);padding:18px;--p:0}
+.paper svg{width:100%;height:auto;display:block;font-family:"IBM Plex Mono",monospace}
+.ln{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1))}
+.hid{opacity:var(--p,1)}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.views .paper:first-child{grid-column:span 2}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{border-top:1px solid var(--line);padding:10px 0}
+td:last-child{text-align:right;font-family:"IBM Plex Mono",monospace}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chip{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--ink);background:#fbfbf8;cursor:pointer;font:inherit;font-size:14px;text-align:left;color:var(--ink)}
+.chip i{flex:none;width:26px;height:26px;border:1px solid #0003}
+.chip[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:-3px}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--ink);display:block}
+.ph img:first-child{grid-column:span 3;aspect-ratio:16/9}
+.film{position:relative;aspect-ratio:16/9;border:1px solid var(--ink);background:#fbfbf8}
+.film canvas{position:absolute;inset:0;width:100%;height:100%}
+.rec{position:absolute;left:12px;top:10px;color:var(--acc)}
+.btns{display:grid;gap:10px}
+.btn{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 20px;border:1px solid var(--ink);text-decoration:none;font-weight:500;background:#fbfbf8}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.left{height:44vh;position:sticky;top:0;z-index:2;background:var(--bg);border-right:0;border-bottom:1px solid var(--ink)}.sheet{min-height:auto;padding-block:48px;scroll-margin-top:44vh}.tb div:nth-child(n+3){display:none}.tb{grid-template-columns:repeat(2,minmax(0,1fr))}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="split">
+  <aside class="left">
+    <canvas id="c1" aria-label="Modelo 3D: de líneas a sólido"></canvas>
+    <div class="top"><b>F. Masajnik</b>
+      <div class="mode" role="group" aria-label="Vista"><button id="mLine" aria-pressed="false">Líneas</button><button id="mAuto" aria-pressed="true">Auto</button><button id="mSolid" aria-pressed="false">Sólido</button></div></div>
+    <div class="tb mono">
+      <div><small>Proyecto</small>E–01 Escritorio</div>
+      <div><small>Lámina</small><span id="sheetN">1</span> / 6</div>
+      <div><small>Vista</small><span id="viewN">Perspectiva</span></div>
+      <div><small>Escala</small>1:10</div>
+    </div>
+  </aside>
+
+  <main>
+    <section class="sheet" data-view="hero" data-name="Perspectiva">
+      <span class="mono">Lámina 1 · Tesis de Diseño Industrial</span>
+      <h1>Escritorio E–01</h1>
+      <p>Proyecto de Francisco Masajnik. Bajá para recorrer el proceso: el modelo de la izquierda se arma a medida que avanzás.</p>
+      <div class="paper" id="iso"></div>
+    </section>
+
+    <section class="sheet" data-view="front" data-name="Frente">
+      <span class="mono">Lámina 2 · Vistas</span>
+      <h2>Planos generales</h2>
+      <div class="views" id="views"></div>
+    </section>
+
+    <section class="sheet" data-view="corner" data-name="Detalle tapa">
+      <span class="mono">Lámina 3 · Especificaciones</span>
+      <h2>Medidas y materiales</h2>
+      <table>
+        <tr><td>Largo × profundidad</td><td>1400 × 700 mm</td></tr>
+        <tr><td>Altura de trabajo</td><td>748 mm</td></tr>
+        <tr><td>Espesor de tapa</td><td>28 mm</td></tr>
+        <tr><td>Estructura</td><td>caño Ø28</td></tr>
+        <tr><td>Estante elevado</td><td>1160 × 220 mm</td></tr>
+      </table>
+      <p class="mono">* Medidas del modelo provisorio, a reemplazar por las de la tesis.</p>
+    </section>
+
+    <section class="sheet" data-view="hero" data-name="Terminación">
+      <span class="mono">Lámina 4 · Terminaciones</span>
+      <h2>Color</h2>
+      <div class="chips" id="chips" role="group" aria-label="Colores"></div>
+    </section>
+
+    <section class="sheet" data-view="drawer" data-name="Registro">
+      <span class="mono">Lámina 5 · Registro</span>
+      <h2>Fotos y video</h2>
+      <div class="ph" id="ph"></div>
+      <div class="film"><canvas id="c2" aria-label="Video del escritorio"></canvas><span class="rec mono">● REC</span></div>
+      <p class="mono">Renders y tomas provisorias del modelo 3D.</p>
+    </section>
+
+    <section class="sheet" data-view="low" data-name="Contacto">
+      <span class="mono">Lámina 6 · Contacto</span>
+      <h2>Trabajemos juntos</h2>
+      <div class="btns">
+        <a class="btn main" href="https://wa.me/5490000000000" target="_blank" rel="noopener">WhatsApp <span class="mono">+54 9 [número]</span></a>
+        <a class="btn" href="https://instagram.com/" target="_blank" rel="noopener">Instagram <span class="mono">@[usuario]</span></a>
+        <a class="btn" href="index.html">Ver las otras maquetas <span class="mono">←</span></a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="desk.js"></script>
+<script src="sketch.js"></script>
+<script>
+{
+  const C = Desk.COLORS;
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const d1 = Desk.create(document.getElementById('c1'), { view: 'hero', drag: true, lineColor: 0x1b1e22 });
+  d1.setBlueprint(1);
+
+  const o = { ink: '#1b1e22', accent: '#ff4f00' };
+  document.getElementById('iso').innerHTML = Sketch.make('iso', { ...o, sketchy: true });
+  document.getElementById('views').innerHTML = ['front', 'side', 'top'].map((k) => `<div class="paper">${Sketch.make(k, o)}</div>`).join('');
+
+  const chips = document.getElementById('chips');
+  chips.innerHTML = C.map((c, i) => `<button class="chip" aria-pressed="${i === 0}" data-i="${i}"><i style="background:linear-gradient(135deg,${c.top} 60%,${c.frame} 60%)"></i>${c.name}</button>`).join('');
+  chips.addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const i = +b.dataset.i; d1.setColor(i); d2.setColor(i);
+    [...chips.children].forEach((x, j) => x.setAttribute('aria-pressed', j === i));
+  });
+
+  document.getElementById('ph').innerHTML = [['hero', 1200, 675], ['corner', 500, 500], ['leg', 500, 500], ['shelf', 500, 500]]
+    .map(([v, w, h]) => `<img alt="Render ${v}" src="${Desk.still(v, 0, w, h, '#fbfbf8')}">`).join('');
+  const d2 = Desk.create(document.getElementById('c2'), {});
+  d2.play();
+
+  // Modo
+  let mode = 'auto';
+  const mb = { line: mLine, auto: mAuto, solid: mSolid };
+  for (const k in mb) mb[k].onclick = () => { mode = k; for (const j in mb) mb[j].setAttribute('aria-pressed', j === k); onScroll(); };
+
+  const sheets = [...document.querySelectorAll('.sheet')];
+  let curSheet = -1;
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = clamp(scrollY / (max || 1));
+    d1.setBlueprint(mode === 'line' ? 1 : mode === 'solid' ? 0 : clamp(1 - (p - 0.08) / 0.3));
+    let idx = 0;
+    sheets.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.5) idx = i; });
+    if (idx !== curSheet) {
+      curSheet = idx;
+      d1.view(sheets[idx].dataset.view);
+      sheetN.textContent = idx + 1; viewN.textContent = sheets[idx].dataset.name;
+    }
+    document.querySelectorAll('.paper').forEach((f) => {
+      const r = f.getBoundingClientRect();
+      f.style.setProperty('--p', clamp((innerHeight - r.top) / (innerHeight * 0.7)).toFixed(3));
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+}
+</script>
+</body>
+</html>
